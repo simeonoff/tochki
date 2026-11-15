@@ -32,7 +32,7 @@
       "sensiblesidebuttons"
       "the-unarchiver"
       "vesktop"
-      "viscosity"
+      "yubico-authenticator"
     ];
     masApps = {
       "Color Picker" = 1545870783;

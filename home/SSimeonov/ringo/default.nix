@@ -4,6 +4,7 @@
     "${homeModules}/core"
     "${homeModules}/workstation"
     "${homeModules}/darwin"
+    "${homeModules}/programs/ha-mcp"
   ];
 
   # Let Home Manager install and manage itself.
