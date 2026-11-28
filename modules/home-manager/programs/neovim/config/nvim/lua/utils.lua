@@ -94,11 +94,12 @@ M.navigate = function(direction)
 
   -- At the edge of Neovim's windows inside Rex (and not in tmux running inside Rex),
   -- hand focus to the neighbouring Rex pane
-  if vim.env.REX_SESSION and not vim.env.TMUX then
+  -- Rex sets REX_BLOCK in its terminals and scopes `rex focus` to the calling block's session
+  if vim.env.REX_BLOCK and not vim.env.TMUX then
     local rex_directions = { h = 'left', j = 'down', k = 'up', l = 'right' }
     local rex = vim.env.REX_BIN_DIR and (vim.env.REX_BIN_DIR .. '/rex') or 'rex'
 
-    if vim.fn.executable(rex) == 1 then vim.system({ rex, 'focus', rex_directions[direction], '-s', vim.env.REX_SESSION }) end
+    if vim.fn.executable(rex) == 1 then vim.system({ rex, 'focus', rex_directions[direction] }) end
     return
   end
 

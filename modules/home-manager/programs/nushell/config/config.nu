@@ -32,16 +32,24 @@ if ($env.REX_BIN_DIR? | is-not-empty) {
 # Name a Rex session after the project it's first used in: the git root's
 # folder, or the current folder outside a repo. Runs once per session, so
 # later cd's and manual renames stick.
-def rex-name-session [] {
-    if ($env.REX_SESSION? | is-empty) or $env.PWD == $env.HOME { return }
+def --env rex-name-session [] {
+    if ($env.REX_BLOCK? | is-empty) or $env.PWD == $env.HOME { return }
 
-    let marker = ($nu.cache-dir | path join "rex-sessions" ($env.REX_SESSION | str replace --all ":" "_"))
+    # Rex exports only the block; look up its session once and cache it per shell
+    if ($env.REX_SESSION_ID? | is-empty) {
+        let block = (^rex --timeout 2s block inspect $env.REX_BLOCK | complete)
+        if $block.exit_code != 0 { return }
+        $env.REX_SESSION_ID = ($block.stdout | lines | where ($it | str starts-with "session:") | first | str replace "session:" "" | str trim)
+    }
+    let session = $env.REX_SESSION_ID
+
+    let marker = ($nu.cache-dir | path join "rex-sessions" ($session | str replace --all ":" "_"))
     if ($marker | path exists) { return }
 
     let git = (^git rev-parse --show-toplevel | complete)
     let name = if $git.exit_code == 0 { $git.stdout | str trim | path basename } else { $env.PWD | path basename }
 
-    if (^rex --timeout 2s session rename $env.REX_SESSION $name | complete).exit_code == 0 {
+    if (^rex --timeout 2s session rename $session $name | complete).exit_code == 0 {
         mkdir ($marker | path dirname)
         touch $marker
     }
