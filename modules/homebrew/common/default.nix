@@ -12,9 +12,10 @@
       "nss"
       "openssh"
       "rom-tools"
+      "scrcpy"
       "ykman"
     ];
-    taps = [ ];
+    taps = [ "nikitabobko/tap" ];
     casks = [
       "1password"
       "android-platform-tools"
@@ -27,6 +28,8 @@
       "ghostty"
       "gpg-suite"
       "karabiner-elements"
+      "kde-connect"
+      "nikitabobko/tap/aerospace"
       "raycast"
       "scroll-reverser"
       "sensiblesidebuttons"
